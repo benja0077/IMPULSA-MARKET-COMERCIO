@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Impulsa Market - De estudiantes, para todos</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="logo-container">
+      <div class="logo-icon">
+        <svg viewBox="0 0 64 64" width="45" height="45">
+          <path d="M12 20 L52 20 L48 56 L16 56 Z" fill="#1e3a8a"/>
+          <path d="M22 20 C22 10, 42 10, 42 20" fill="none" stroke="#1e3a8a" stroke-width="3"/>
+          <rect x="20" y="38" width="5" height="12" fill="#38bdf8"/>
+          <rect x="29" y="32" width="5" height="18" fill="#38bdf8"/>
+          <rect x="38" y="26" width="5" height="24" fill="#38bdf8"/>
+        </svg>
+      </div>
+      <div class="logo-text">
+        <span class="logo-title-1">IMPULSA</span>
+        <span class="logo-title-2">MARKET</span>
+      </div>
+    </div>
+
+    <input type="text" id="searchInput" placeholder="Buscar en Impulsa Market..." />
+
+    <div class="header-buttons">
+      <button id="loginBtn" class="header-btn">👤 Iniciar sesión</button>
+      <div class="cart-icon" id="cartBtn">🛒 <span id="cartCount">0</span></div>
+    </div>
+  </header>
+
+  <p class="slogan">De estudiantes, para todos</p>
+
+  <!-- CATEGORÍAS -->
+  <nav class="categories" id="categories">
+    <button class="cat-btn active" data-cat="todos">Todos</button>
+    <button class="cat-btn" data-cat="ropa">Ropa</button>
+    <button class="cat-btn" data-cat="disfraces">Disfraces</button>
+    <button class="cat-btn" data-cat="comida">Comida</button>
+    <button class="cat-btn" data-cat="zapatos">Zapatos</button>
+    <button class="cat-btn" data-cat="zapatillas">Zapatillas</button>
+    <button class="cat-btn" data-cat="sombreros">Sombreros</button>
+    <button class="cat-btn" data-cat="botas">Botas</button>
+    <button class="cat-btn" data-cat="tacos">Tacos</button>
+    <button class="cat-btn" data-cat="maquillaje">Maquillaje</button>
+  </nav>
+
+  <!-- PERFIL DEL USUARIO (oculto al inicio) -->
+  <div id="userPanel" class="user-panel hidden">
+    <span>👋 Hola, <strong id="userName"></strong></span>
+    <button id="logoutBtn" class="small-btn">Cerrar sesión</button>
+  </div>
+
+  <!-- CATÁLOGO -->
+  <main class="catalog" id="catalog"></main>
+
+  <!-- MODAL: Autenticación -->
+  <div class="modal" id="authModal">
+    <div class="modal-content">
+      <span class="close" id="closeAuth">&times;</span>
+      <h2 id="authTitle">Iniciar sesión</h2>
+      <form id="authForm">
+        <input type="text" id="authName" placeholder="Nombre completo" class="hidden" />
+        <input type="email" id="authEmail" placeholder="Correo electrónico" required />
+        <input type="password" id="authPassword" placeholder="Contraseña" required />
+        <button type="submit" class="primary-btn">Enviar</button>
+        <p class="switch-auth">
+          <span id="switchText">¿No tienes cuenta?</span>
+          <a href="#" id="switchAuth">Regístrate</a>
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Detalle del producto -->
+  <div class="modal" id="productModal">
+    <div class="modal-content">
+      <span class="close" id="closeProduct">&times;</span>
+      <img id="modalImg" src="" alt="" />
+      <h2 id="modalTitle"></h2>
+      <p id="modalDesc"></p>
+      <h3 id="modalPrice"></h3>
+
+      <div class="seller-info">
+        <span>👤 Vendedor: <strong id="modalSeller">Impulsa Market</strong></span>
+      </div>
+
+      <div class="quantity-selector">
+        <button type="button" id="minusBtn">−</button>
+        <span id="quantity">1</span>
+        <button type="button" id="plusBtn">+</button>
+      </div>
+
+      <button id="addToCartBtn" class="primary-btn">🛒 Agregar al carrito</button>
+
+      <!-- RESEÑAS -->
+      <div class="reviews-section">
+        <h3>⭐ Reseñas (<span id="reviewCount">0</span>)</h3>
+        <div id="reviewsList"></div>
+
+        <div class="add-review">
+          <h4>Deja tu reseña</h4>
+          <div class="stars" id="starSelector">
+            <span data-star="1">☆</span>
+            <span data-star="2">☆</span>
+            <span data-star="3">☆</span>
+            <span data-star="4">☆</span>
+            <span data-star="5">☆</span>
+          </div>
+          <textarea id="reviewText" placeholder="Escribe tu opinión..."></textarea>
+          <button id="submitReview" class="primary-btn">Publicar reseña</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Carrito -->
+  <div class="modal" id="cartModal">
+    <div class="modal-content">
+      <span class="close" id="closeCart">&times;</span>
+      <h2>🛒 Tu Carrito</h2>
+      <ul id="cartItems"></ul>
+      <h3>Total: $<span id="cartTotal">0</span></h3>
+      <button id="checkoutBtn" class="primary-btn">Finalizar Compra</button>
+    </div>
+  </div>
+
+  <!-- MODAL: Pago -->
+  <div class="modal" id="paymentModal">
+    <div class="modal-content">
+      <span class="close" id="closePayment">&times;</span>
+      <h2>💳 Método de pago</h2>
+      <div class="payment-methods">
+        <label class="payment-option">
+          <input type="radio" name="payment" value="yape" checked />
+          <span>📱 Yape</span>
+        </label>
+        <label class="payment-option">
+          <input type="radio" name="payment" value="plin" />
+          <span>📱 Plin</span>
+        </label>
+        <label class="payment-option">
+          <input type="radio" name="payment" value="mercadopago" />
+          <span>💙 Mercado Pago</span>
+        </label>
+        <label class="payment-option">
+          <input type="radio" name="payment" value="tarjeta" />
+          <span>💳 Tarjeta de crédito/débito</span>
+        </label>
+        <label class="payment-option">
+          <input type="radio" name="payment" value="contraentrega" />
+          <span>🚚 Contra entrega</span>
+        </label>
+      </div>
+
+      <div class="payment-details" id="paymentDetails"></div>
+
+      <button id="confirmPay" class="primary-btn">Confirmar pago ✅</button>
+    </div>
+  </div>
+
+  <!-- MODAL: Confirmación -->
+  <div class="modal" id="successModal">
+    <div class="modal-content center">
+      <h2>🎉 ¡Compra exitosa!</h2>
+      <p>Tu pedido ha sido confirmado. Recibirás un correo con los detalles.</p>
+      <p><strong>Número de pedido:</strong> <span id="orderId"></span></p>
+      <button id="closeSuccess" class="primary-btn">Aceptar</button>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>© 2026 Impulsa Market - De estudiantes, para todos 🚀</p>
+  </footer>
+
+  <script src="products.js"></script>
+  <script src="auth.js"></script>
+  <script src="cart.js"></script>
+  <script src="reviews.js"></script>
+  <script src="checkout.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
